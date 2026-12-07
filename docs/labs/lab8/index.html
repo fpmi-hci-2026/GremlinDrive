@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ЛР8 Web и Mobile приложения · GremlinDrive</title>
+  <link rel="stylesheet" href="lab8.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="https://fpmi-hci-2026.github.io/GremlinDrive/" class="brand">
+      <span class="brand-mark">G</span>GremlinDrive
+    </a>
+    <nav aria-label="Навигация">
+      <a href="https://fpmi-hci-2026.github.io/GremlinDrive/labs/">Лабораторные</a>
+      <a href="https://fpmi-hci-2026.github.io/GremlinDrive/app/">Web-приложение</a>
+      <a href="https://fpmi-hci-2026.github.io/GremlinDrive/mobile/">Mobile (Expo)</a>
+      <a href="https://gremlindrive-api.onrender.com/docs">Swagger API</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow">Лабораторная работа 8 · группа 10а</p>
+      <h1>Адаптивные Web и Mobile<br>приложения GremlinDrive</h1>
+      <p class="lead">
+        Полные интерфейсы веб- и мобильного клиентов, подключённые к облачному REST API на Render:
+        загрузка, папки, версии, публичные ссылки и гостевой доступ, корзина, квоты, админка,
+        тёмная тема, PWA, раздел «ИИ и MCP», Lighthouse 100/100/100 и SonarQube Quality Gate A/A/A.
+      </p>
+      <div class="actions">
+        <a class="button" href="lab8-report.pdf">Отчёт PDF (14 стр.)</a>
+        <a class="button secondary" href="https://fpmi-hci-2026.github.io/GremlinDrive/app/">Открыть Web</a>
+        <a class="button secondary" href="https://fpmi-hci-2026.github.io/GremlinDrive/mobile/">Открыть Mobile</a>
+        <a class="button secondary" href="https://gremlindrive-api.onrender.com/docs">Swagger UI</a>
+      </div>
+      <div class="metrics">
+        <span><strong>100 / 100 / 100</strong> Lighthouse (Perf/A11y/BP)</span>
+        <span><strong>0 px</strong> overflow (320–1920 px)</span>
+        <span><strong>90% / 89.6%</strong> покрытие Web / Mobile</span>
+        <span><strong>3/3</strong> SonarQube Gate A/A/A</span>
+      </div>
+    </div>
+
+    <section id="repos">
+      <h2>Репозитории, CI и распределение работ</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Подсистема</th><th>Репозиторий</th><th>CI / Quality Gate</th><th>Зона ответственности</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Web-приложение</td>
+              <td><a href="https://github.com/fpmi-hci-2026/hci-10-frontend-group-3">hci-10-frontend-group-3</a></td>
+              <td>#47776642443 · 21 тест · 90.0% · A/A/A</td>
+              <td>А. Сытин (полный Web + темная тема + PWA + ИИ/MCP + Lighthouse)</td>
+            </tr>
+            <tr>
+              <td>Mobile-приложение</td>
+              <td><a href="https://github.com/fpmi-hci-2026/hci-10-mobile-group-3">hci-10-mobile-group-3</a></td>
+              <td>#47785768008 · 10 тестов · 89.6% · A/A/A</td>
+              <td>А. Сытин (все 5 вкладок без заглушек + API + MCP-блок)</td>
+            </tr>
+            <tr>
+              <td>Backend API + MCP</td>
+              <td><a href="https://github.com/fpmi-hci-2026/hci-10-backend-api-group-3">hci-10-backend-api-group-3</a></td>
+              <td>#47768468428 · 47+30 тестов · 94.86% · A/A/A</td>
+              <td>М. Вержбицкий (NestJS/PG, перевод MCP на PG, Render CORS)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="screens">
+      <h2>Скриншоты реализации и аудита</h2>
+      <figure><a href="assets/web-files-drawer.png"><img loading="lazy" src="assets/web-files-drawer.png" alt="Веб-приложение с панелью файла"></a><figcaption>Web (1440×900): список файлов и панель FileDrawer с версиями и публичными ссылками</figcaption></figure>
+      <figure><a href="assets/web-dark-theme.png"><img loading="lazy" src="assets/web-dark-theme.png" alt="Веб-приложение в тёмной теме"></a><figcaption>Web (1440×900): тёмная тема (prefers-color-scheme + ручной переключатель)</figcaption></figure>
+      <figure><a href="assets/web-assistant-mcp.png"><img loading="lazy" src="assets/web-assistant-mcp.png" alt="ИИ-ассистент и MCP"></a><figcaption>Раздел «ИИ и MCP»: живой запрос к API и инструкция подключения MCP-сервера</figcaption></figure>
+      <figure><a href="assets/web-admin.png"><img loading="lazy" src="assets/web-admin.png" alt="Панель администратора"></a><figcaption>Панель администратора (/admin): пользователи, запросы квоты и журнал аудита</figcaption></figure>
+      <figure><a href="assets/mobile-files-actions.png"><img loading="lazy" src="assets/mobile-files-actions.png" alt="Мобильное приложение Файлы" style="max-width:340px"></a><figcaption>Mobile (390×844): файлы и раскрываемая карточка действий</figcaption></figure>
+      <figure><a href="assets/lab8-quality-card.png"><img loading="lazy" src="assets/lab8-quality-card.png" alt="Lighthouse и SonarQube"></a><figcaption>Сводка аудита Lighthouse Mobile (100/100/100/91) и CI/SonarQube по всем репозиториям</figcaption></figure>
+    </section>
+  </main>
+</body>
+</html>
