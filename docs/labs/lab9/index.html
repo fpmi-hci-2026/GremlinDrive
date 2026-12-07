@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ЛР9 Автоматизированное тестирование · GremlinDrive</title>
+  <link rel="stylesheet" href="lab9.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="https://fpmi-hci-2026.github.io/GremlinDrive/" class="brand">
+      <span class="brand-mark">G</span>GremlinDrive
+    </a>
+    <nav aria-label="Навигация">
+      <a href="https://fpmi-hci-2026.github.io/GremlinDrive/labs/">Лабораторные</a>
+      <a href="https://fpmi-hci-2026.github.io/GremlinDrive/app/">Web</a>
+      <a href="https://fpmi-hci-2026.github.io/GremlinDrive/mobile/">Mobile</a>
+      <a href="https://fpmi-hci-2026.github.io/GremlinDrive/presentation/">Презентация</a>
+      <a href="https://fpmi-hci-2026.github.io/GremlinDrive/final/">Итоговый отчёт</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow">Лабораторная работа 9 · группа 10а</p>
+      <h1>Автоматизированное тестирование<br />веб-приложения GremlinDrive</h1>
+      <p class="lead">
+        Playwright + TypeScript (строгий Page Object Model), 35 UI-автотестов в Chromium и Firefox,
+        12 API-тестов с валидацией Zod, <code>@axe-core/playwright</code>, visual regression,
+        нагрузочный smoke-тест <code>k6</code>, 4 реальных дефекта (красный → зелёный CI) и финальная презентация.
+      </p>
+      <div class="actions">
+        <a class="button" href="lab9-report.pdf">Отчёт ЛР9 PDF</a>
+        <a class="button secondary" href="../../presentation/">Презентация (12 слайдов)</a>
+        <a class="button secondary" href="../../final/">Итоговый отчёт ЛР1–ЛР9</a>
+        <a class="button secondary" href="https://github.com/fpmi-hci-2026/hci-10-frontend-group-3/actions/runs/47828354822">Зелёный CI #47828354822</a>
+      </div>
+      <div class="metrics">
+        <span><strong>66 / 66</strong> Playwright PASSED (1.5m)</span>
+        <span><strong>35 UI + 12 API</strong> + 0 flaky</span>
+        <span><strong>263.87 ms</strong> k6 p(95) · 0% fail</span>
+        <span><strong>4 бага</strong> BUG-01..04 исправлены</span>
+      </div>
+    </div>
+
+    <section>
+      <h2>Ключевые прогоны CI/CD</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Прогон</th><th>Коммит</th><th>Результат</th><th>Ссылка</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Красный (до фиксов BUG-01..04)</td><td><code>9ca5f89</code></td><td>57 passed, 9 failed + артефакты падений</td><td><a href="https://github.com/fpmi-hci-2026/hci-10-frontend-group-3/actions/runs/47826425428">Run #47826425428</a></td></tr>
+            <tr><td>Зелёный (после фиксов BUG-01..04)</td><td><code>66dc199</code></td><td>66 passed, 0 failed, 0 flaky + k6 100%</td><td><a href="https://github.com/fpmi-hci-2026/hci-10-frontend-group-3/actions/runs/47828354822">Run #47828354822</a></td></tr>
+            <tr><td>Web Unit + SonarQube Quality Gate</td><td><code>66dc199</code></td><td>21/21 Vitest (89.84%) · A/A/A · Docker OK</td><td><a href="https://github.com/fpmi-hci-2026/hci-10-frontend-group-3/actions/runs/47828354610">Run #47828354610</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Скриншоты и артефакты ЛР9</h2>
+      <figure><a href="assets/lab9-ci-summary.png"><img loading="lazy" src="assets/lab9-ci-summary.png" alt="Сводка CI ЛР9" /></a><figcaption>Сводка Playwright (66/66), k6 smoke и регрессионного цикла BUG-01..BUG-04</figcaption></figure>
+      <figure><a href="assets/visual-baseline-login.png"><img loading="lazy" src="assets/visual-baseline-login.png" alt="Visual regression baseline" /></a><figcaption>Эталон визуальной регрессии UI-35 (login-page-desktop.png)</figcaption></figure>
+    </section>
+  </main>
+</body>
+</html>

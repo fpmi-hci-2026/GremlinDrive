@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Итоговый отчёт по проекту (ЛР1–ЛР9) · GremlinDrive</title>
+  <link rel="stylesheet" href="../labs/lab7/lab7.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="https://fpmi-hci-2026.github.io/GremlinDrive/" class="brand">
+      <span class="brand-mark">G</span>GremlinDrive
+    </a>
+    <nav aria-label="Навигация">
+      <a href="../labs/">Все ЛР</a>
+      <a href="../app/">Web</a>
+      <a href="../mobile/">Mobile</a>
+      <a href="../presentation/">Презентация</a>
+      <a href="https://gremlindrive-api.onrender.com/docs">Swagger API</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow">Итоговая документация проекта · ЛР1–ЛР9 · группа 10а ФПМИ БГУ</p>
+      <h1>Финальный отчёт GremlinDrive</h1>
+      <p class="lead">
+        Сводный указатель всех артефактов проекта по курсу «Проектирование человеко-машинных интерфейсов»:
+        постановка задачи, стратегия дизайна, диаграммы UML/C4/ERD, реализация API/Web/Mobile,
+        автоматизированное тестирование, раздел по промпт-инжинирингу и этике ИИ, презентация.
+      </p>
+      <div class="actions">
+        <a class="button" href="../presentation/">Открыть презентацию</a>
+        <a class="button secondary" href="../presentation/gremlindrive-presentation.pdf">Презентация PDF</a>
+        <a class="button secondary" href="../labs/lab9/lab9-report.pdf">Отчёт ЛР9 PDF</a>
+        <a class="button secondary" href="../app/">Открыть Web</a>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. Навигация по обязательным разделам финального отчёта (п. 8 ЛР9)</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Раздел по требованиям ЛР9</th><th>Где представлен в проекте</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Постановка задачи и исследование пользователей</td><td><a href="../index.html">Главная проекта</a> · <a href="../labs/lab3.html">ЛР3 (SRS и цели)</a></td></tr>
+            <tr><td>Стратегия дизайна, визуальный язык, прототип и оценка</td><td><a href="../labs/lab5/">ЛР5 (прототип и палитры)</a> · <a href="../labs/lab6/">ЛР6 (GOMS и чек-листы)</a></td></tr>
+            <tr><td>Диаграммы бизнес-процессов, UC, деятельности, классов, компонентов, развёртывания</td><td><a href="../labs/lab3.html">ЛР3 (UML PlantUML/Mermaid, EventStorming, C4)</a> · <a href="../labs/lab3-report.pdf">PDF ЛР3</a></td></tr>
+            <tr><td>Схема базы данных (ERD, 18 таблиц PostgreSQL) и OpenAPI</td><td><a href="../labs/lab4/">ЛР4 (ERD, OpenAPI, Bruno, MCP)</a> · <a href="../labs/lab4/lab4-report.pdf">PDF ЛР4</a></td></tr>
+            <tr><td>Реализация Backend API, Web и Mobile приложений</td><td><a href="../labs/lab7/">ЛР7 (API + клиенты + SonarQube)</a> · <a href="../labs/lab8/">ЛР8 (полные Web/Mobile + Lighthouse + ИИ/MCP)</a></td></tr>
+            <tr><td>Автоматизированное тестирование (Playwright POM, API, a11y, Visual, k6)</td><td><a href="../labs/lab9/">ЛР9 (тест-план, 24 ТК, 35 UI + 12 API, 4 бага, CI)</a> · <a href="../labs/lab9/lab9-report.pdf">PDF ЛР9</a></td></tr>
+            <tr><td>Презентация проекта и вклад участников по git</td><td><a href="../presentation/">HTML-слайды (12 слайдов)</a> · <a href="../presentation/gremlindrive-presentation.pdf">PDF презентации</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Промпт-инжиниринг, этика и выводы об использовании ИИ</h2>
+      <p>
+        На этапах реализации (ЛР7–ЛР8) и автоматизации тестирования (ЛР9) генеративные ИИ-инструменты применялись как ускоритель инженерной работы при соблюдении трёх правил:
+      </p>
+      <ul>
+        <li><strong>Критическая верификация:</strong> весь код проверялся линтером <code>oxlint</code>, строгим <code>tsc</code>, модульными тестами Vitest/Jest (покрытие 88–95%), SonarQube Quality Gate A/A/A и живым прогоном Playwright против облачного Render API.</li>
+        <li><strong>Конфиденциальность данных:</strong> реальные ключи, токены и личные данные не передавались в промпты и не коммитились; использовались только учебные аккаунты <code>*.example.test</code>.</li>
+        <li><strong>Итеративное уточнение:</strong> в отчётах ЛР8 и ЛР9 зафиксированы исходные промпты, выявленные ошибки ИИ (например, угадывание маршрутов API <code>/auth/users</code> вместо <code>/auth/registrations</code>, <code>aria-label</code> поля поиска, сброс уведомления в <code>useEffect</code>) и итоговый проверенный код.</li>
+      </ul>
+      <p>
+        <strong>Вывод:</strong> ИИ целесообразен для ускорения рутины (генерация Page Object каркасов, Zod-схем, тестовых матриц, CSS-токенов), однако не заменяет инженерную проверку контракта и живой прогон в браузере и CI — именно реальное выполнение тестов выявило 4 производственных дефекта (<code>BUG-01..BUG-04</code>) и CPU-узкое место <code>scrypt</code> на Render.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
