@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ЛР7 API, Web и Mobile · GremlinDrive</title>
+  <link rel="stylesheet" href="lab7.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="https://fpmi-hci-2026.github.io/GremlinDrive/" class="brand">
+      <span class="brand-mark">G</span>GremlinDrive
+    </a>
+    <nav aria-label="Навигация">
+      <a href="https://fpmi-hci-2026.github.io/GremlinDrive/labs/">Лабораторные</a>
+      <a href="https://fpmi-hci-2026.github.io/GremlinDrive/app/">Web-приложение</a>
+      <a href="https://fpmi-hci-2026.github.io/GremlinDrive/mobile/">Mobile (Expo)</a>
+      <a href="https://gremlindrive-api.onrender.com/docs">Swagger API</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow">Лабораторная работа 7 · группа 10а</p>
+      <h1>API, серверная часть<br>и клиенты GremlinDrive</h1>
+      <p class="lead">
+        NestJS + Prisma + PostgreSQL + MinIO на Render, веб-приложение на React + Vite + TS,
+        мобильное приложение на Expo + React Native + TS, Docker и SonarQube Quality Gate во всех репозиториях.
+      </p>
+      <div class="actions">
+        <a class="button" href="lab7-report.pdf">Отчёт PDF</a>
+        <a class="button secondary" href="https://fpmi-hci-2026.github.io/GremlinDrive/app/">Открыть Web</a>
+        <a class="button secondary" href="https://fpmi-hci-2026.github.io/GremlinDrive/mobile/">Открыть Mobile</a>
+        <a class="button secondary" href="https://gremlindrive-api.onrender.com/docs">Swagger UI</a>
+      </div>
+      <div class="metrics">
+        <span><strong>33</strong> операции API</span>
+        <span><strong>73</strong> автотеста (3 репо)</span>
+        <span><strong>&gt;94%</strong> покрытие кода</span>
+        <span><strong>3/3</strong> SonarQube Gate</span>
+      </div>
+    </div>
+
+    <section id="repos">
+      <h2>Репозитории и ссылки</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Компонент</th><th>Репозиторий</th><th>Опубликованный сервис</th><th>Ответственный</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Backend API</td>
+              <td><a href="https://github.com/fpmi-hci-2026/hci-10-backend-api-group-3">hci-10-backend-api-group-3</a></td>
+              <td><a href="https://gremlindrive-api.onrender.com/docs">gremlindrive-api.onrender.com/docs</a></td>
+              <td>М. Вержбицкий</td>
+            </tr>
+            <tr>
+              <td>Web-клиент</td>
+              <td><a href="https://github.com/fpmi-hci-2026/hci-10-frontend-group-3">hci-10-frontend-group-3</a></td>
+              <td><a href="https://fpmi-hci-2026.github.io/GremlinDrive/app/">GitHub Pages /app/</a></td>
+              <td>А. Сытин</td>
+            </tr>
+            <tr>
+              <td>Mobile-клиент</td>
+              <td><a href="https://github.com/fpmi-hci-2026/hci-10-mobile-group-3">hci-10-mobile-group-3</a></td>
+              <td><a href="https://fpmi-hci-2026.github.io/GremlinDrive/mobile/">GitHub Pages /mobile/</a></td>
+              <td>А. Сытин</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="screens">
+      <h2>Скриншоты реализации</h2>
+      <figure><a href="assets/swagger-render.png"><img loading="lazy" src="assets/swagger-render.png" alt="Swagger UI на Render"></a><figcaption>Swagger UI серверного API на Render</figcaption></figure>
+      <figure><a href="assets/web-files-desktop.png"><img loading="lazy" src="assets/web-files-desktop.png" alt="Веб-приложение Мои файлы"></a><figcaption>Веб-приложение GremlinDrive: страница «Мои файлы»</figcaption></figure>
+      <figure><a href="assets/mobile-files.png"><img loading="lazy" src="assets/mobile-files.png" alt="Мобильное приложение Файлы" style="max-width:360px"></a><figcaption>Мобильное приложение GremlinDrive (Expo): экран «Файлы»</figcaption></figure>
+      <figure><a href="assets/ci-pipelines.png"><img loading="lazy" src="assets/ci-pipelines.png" alt="CI и SonarQube"></a><figcaption>Конвейеры GitHub Actions с проверкой SonarQube Quality Gate</figcaption></figure>
+    </section>
+  </main>
+</body>
+</html>
